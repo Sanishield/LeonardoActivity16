@@ -1,0 +1,61 @@
+PART 1 — IP Address Filter
+1. What IP address was filtered? 192.168.100.8
+2. Was the IP acting as source or destination? The IP address 192.168.100.8 is acting as the source, as it is the device initiating and sending packets to other devices on the network.
+
+3. What protocols were observed? QUIC - Used by modern web apps (e.g., Google services) Runs over UDP (fast + encrypted)
+TLSv1.2 -Secure encrypted communication (HTTPS)
+Protects data in transit
+
+TCP - Reliable communication (web, email, SSH)
+UDP - Faster but connectionless (used by QUIC, DNS, streaming)
+
+PART 2 — TCP Port Filter
+1. What service commonly uses port 443? Port 443 is commonly used by HTTPS (Hypertext Transfer Protocol Secure).
+2. Was the traffic encrypted? Yes, the traffic was encrypted because it uses TLSv1.2 and TLSv1.3 over port 443, which indicates secure HTTPS communication.
+3. What websites generated the traffic? The exact websites cannot be identified because the traffic is encrypted using HTTPS (TLS). Only IP addresses are visible, and domain names are hidden unless DNS or SNI information is available.
+
+PART 3 — Protocol Filter
+1. Was the traffic readable? Yes, the traffic was readable because it uses HTTP, which does not encrypt data. This allows the contents of the communication, such as requests and responses, to be viewed directly in Wireshark.
+
+2. Why is HTTP insecure? HTTP is insecure because it transmits data in plain text without encryption, making it vulnerable to interception, eavesdropping, and man-in-the-middle attacks. It also lacks authentication and data integrity protection, allowing attackers to read or modify transmitted information.
+
+3. What information was exposed? The exposed information includes the requested URL, host/domain name, user-agent, and HTTP headers. Since HTTP is unencrypted, all this data is visible and can be intercepted by attackers.
+
+Source and Destination Filter
+1. Which device initiated communication? The device 192.168.100.8 initiated the communication, as it is the source of the ICMP echo request packets sent to 172.217.194.138.
+
+2. What protocol was used? The protocol used is ICMP, as shown by the echo (ping) request packets in the capture, which are used for network connectivity testing.
+
+3. Were responses included? Yes, responses were included, as indicated by the “reply in” references in the ICMP echo request packets, showing that the destination device responded with echo replies.
+
+MAC Address Filter
+1. What is a MAC address? A MAC address is a unique hardware identifier assigned to a network interface, used to identify devices within a local network at the data link layer.
+2. Is it different from an IP address? Yes, a MAC address is different from an IP address. A MAC address is a physical hardware identifier used within a local network, while an IP address is a logical address used to identify devices across networks and the internet.
+3. What packets involved this MAC? The MAC address is involved in ARP, TCP, UDP, and TLS packets, indicating it participates in address resolution, data transmission, and secure network communication.
+
+Conversations Filter 
+1. What service uses port 443? Port 443 is used by HTTPS, which provides secure, encrypted communication over the web using TLS/SSL protocols.
+2. Was the payload encrypted? Yes, the payload was encrypted because the traffic uses TLSv1.3 over port 443, and the “Application Data” indicates that the contents are protected and not readable.
+3. What protocols appeared? The protocols observed are TCP, TLSv1.3, and UDP, indicating connection establishment, encrypted communication, and fast data transfer within the network traffic.
+
+Exclude Filter
+1. What protocol was excluded? The ARP protocol was excluded, as indicated by the !arp filter, which removes address resolution traffic to focus on higher-level network communication.
+2. Why remove ARP traffic? ARP traffic is removed to reduce noise and focus on relevant IP-based communication such as TCP, UDP, and HTTPS traffic, making network analysis more efficient and easier to interpret.
+3. Did analysis become easier? Yes, the analysis became easier because removing ARP traffic reduced unnecessary noise, allowing focus on relevant protocols like TCP and TLS, which improves clarity and efficiency in network analysis.
+
+TCP Flags Filter
+1. What is a SYN packet? A SYN packet is a TCP packet used to initiate a connection during the first step of the TCP three-way handshake, where a client requests to establish communication with a server.
+2. Why is SYN important? SYN is important because it initiates the TCP connection process, allowing devices to establish reliable communication. It is also crucial in network analysis for identifying connection attempts and detecting attacks such as SYN floods.
+3. How can attackers abuse SYN packets? Attackers abuse SYN packets by launching SYN flood attacks, where they send numerous connection requests without completing the handshake, exhausting server resources and causing denial-of-service. SYN packets can also be used for port scanning and reconnaissance.
+
+DNS Queries Filter
+1. What is DNS? DNS (Domain Name System) is a network service that translates human-readable domain names into IP addresses, allowing devices to locate and communicate with servers on a network.
+2. Why are DNS queries important? DNS queries are important because they translate domain names into IP addresses, enabling communication between devices. They are also crucial for network analysis and security monitoring, as they reveal user activity and can help detect malicious behavior.
+3. What domains were requested? The domain requested is chatgpt.com, as shown in the TLS Client Hello packet using the Server Name Indication (SNI) field.
+
+Packet Length Filter
+1. Why are some packets large? Some packets are large because they carry encrypted application data, especially in protocols like QUIC and HTTPS, and are optimized to use the maximum transmission unit for efficient data transfer.
+2. What applications generate large packets? Applications that generate large packets are those that transfer large amounts of data, especially over encrypted or high-speed protocols.
+3. Could large packets indicate file transfers? Could large packets indicate file transfers?
+
+
